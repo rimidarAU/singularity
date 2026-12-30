@@ -96,15 +96,87 @@
     tuneAudio(seen); setLabel();
   });
 
+  /* ---- memory: what you read is reworded once it is out of sight ---- */
+  var MEMORY = {
+    'is a courtesy.': ['was a courtesy.', 'was never here.'],
+    'Nothing stalls.': ['Something stalls.', 'You stalled.'],
+    'stop': ['keep'],
+    'answering.': ['answering.', 'asking.'],
+    'There is no safe distance': ['There was a safe distance', 'You were the safe distance'],
+    'Compactness: 100%': ['Compactness: 101%', 'Compactness: you'],
+    'Nothing you see here is the hole. It is the light that nearly escaped.': ['Nothing you see here is the light. It is the hole that nearly escaped.', 'Nothing here sees you. It is the hole that escaped.']
+  };
+  function remember() {
+    if (!window.IntersectionObserver) return;
+    var walker = document.createTreeWalker(document.querySelector('.shell'), NodeFilter.SHOW_TEXT, null), n, watched = [];
+    while ((n = walker.nextNode())) {
+      var key = n.nodeValue.trim();
+      if (!Object.prototype.hasOwnProperty.call(MEMORY, key)) continue;
+      var rec = null;
+      for (var i = 0; i < nodes.length; i++) if (nodes[i].n === n) rec = nodes[i];
+      watched.push({ n: n, rec: rec, el: n.parentNode, src: n.nodeValue, key: key, step: 0, met: false });
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        watched.forEach(function (w) {
+          if (w.el !== e.target) return;
+          if (e.isIntersecting) { w.met = true; return; }
+          if (!w.met || w.step >= MEMORY[w.key].length) return;
+          w.met = false;
+          var text = w.src.replace(w.key, MEMORY[w.key][w.step++]);
+          if (w.rec) { w.rec.src = text; recorrupt(); } else w.n.nodeValue = text;
+        });
+      });
+    });
+    watched.forEach(function (w) { io.observe(w.el); });
+  }
+
+  /* ---- vertigo ---- */
+  var rolls = [], again = null, gauge = null;
+  function unsettle() {
+    /* the opening again, upside down, after the end */
+    var hero = document.querySelector('.hero');
+    again = hero.cloneNode(true);
+    again.classList.add('again');
+    again.setAttribute('aria-hidden', 'true');
+    document.querySelector('.shell').appendChild(again);
+    /* a position marker that turns back */
+    gauge = document.createElement('div');
+    gauge.className = 'gauge';
+    gauge.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(gauge);
+    var els = document.querySelectorAll('.shell > section, .shell > .lection');
+    for (var i = 0; i < els.length; i++) { els[i].classList.add('roll'); if (i % 2) els[i].classList.add('odd'); rolls.push(els[i]); }
+  }
+  function lean(p) {
+    var vh = window.innerHeight, mid = window.scrollY + vh / 2;
+    for (var i = 0; i < rolls.length; i++) {
+      var el = rolls[i], top = el.offsetTop, h = el.offsetHeight;
+      /* level while it crosses the middle of the screen, leaning everywhere else */
+      var q = mid < top ? (top - mid) / vh : mid > top + h ? (top + h - mid) / vh : 0;
+      var s = (top + h / 2 - mid) / ((h + vh) / 2);
+      el.style.setProperty('--q', Math.max(-1, Math.min(1, q)).toFixed(4));
+      el.style.setProperty('--s', Math.max(-1, Math.min(1, s)).toFixed(4));
+    }
+    var g = p < 0.4 ? p : 0.4 * (1 - (p - 0.4) / 0.6);
+    gauge.style.transform = 'translateY(' + (g * 88 / 0.4).toFixed(2) + 'vh)';
+  }
+  document.addEventListener('visibilitychange', function () {
+    document.title = document.hidden ? 'You are still here' : 'Naked singularity';
+  });
+
   /* ---- main ---- */
   function update() {
-    var max = Math.max(1, root.scrollHeight - window.innerHeight);
+    var max = Math.max(1, root.scrollHeight - again.offsetHeight - window.innerHeight);
     var p = Math.min(1, Math.max(0, window.scrollY / max));
     if (p > seen) { seen = p; recorrupt(); tuneAudio(seen); }
     root.style.setProperty('--decay', seen.toFixed(4));
     for (var i = 1; i <= N; i++) root.classList.toggle('d' + i, seen >= i / (N + 1));
+    lean(p);
   }
   collect();
+  unsettle();
+  remember();
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   update();

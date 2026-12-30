@@ -228,7 +228,19 @@
   .d7 .shell { filter:invert(1) hue-rotate(180deg) saturate(1.4); }
   .d7 .status .live::after { content:"ꙮ ꙮ ꙮ ꙮ ꙮ ꙮ ꙮ"; }
 
-  @media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
+  /* ===== vertigo: driven by decay.js (--q lean, --s slip) ===== */
+  .roll { rotate:calc(var(--q,0) * var(--decay) * var(--lean,7deg)); }
+  .roll.odd { --lean:-7deg; }
+  .wall, .failring, .tear { translate:0 calc(var(--s,0) * var(--decay) * 90px); }
+  .lit .lines div { translate:calc(var(--s,0) * 16vw) 0; }
+  .lit .lines div:nth-child(2n) { translate:calc(var(--s,0) * -16vw) 0; }
+  .gauge { position:fixed; left:0; top:0; width:4px; height:12vh; background:var(--lime); pointer-events:none; z-index:20; }
+  .d3 .gauge { background:var(--pink); }
+  .d4 #exposure p.dim { scale:-1 1; }
+  .d6 .hero:not(.again) h1 { rotate:180deg; }
+  .hero.again { rotate:180deg; }
+
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; } .roll { rotate:none; } .wall, .failring, .tear, .lit .lines div, .lit .lines div:nth-child(2n) { translate:none; } .gauge { display:none; } }
   @media (max-width:820px) {
     .body, #cauchy .body { grid-template-columns:1fr; }
     .vis { border-left:0; border-top:1px solid var(--line); min-height:300px; }
@@ -242,6 +254,7 @@
     .status, footer, .hero, .copy, .head, .diagram, .end, .lection, .lit { padding-left:16px; padding-right:16px; }
     .legend { padding-left:16px; padding-right:16px; }
     .hole { top:42%; }
+    .roll { --lean:4deg; } .roll.odd { --lean:-4deg; }
     .marg { position:static; display:block; margin:-8px 0 12px; }
   }
 </style>
