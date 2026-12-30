@@ -115,4 +115,5 @@ details p { margin: 0 0 16px; max-width: 40em; }
   .hole { padding-top: 84vw; min-height: 0; background-image: linear-gradient(to bottom, rgba(0,0,0,0) 60vw, #000 88vw), url(above.jpg); background-size: auto, auto 90vw; background-position: 0 0, 82% 0; }
   .answer { min-height: 0; } .ball { width: 78%; margin: auto; }
 }
+@media (max-width: 380px) { .fall figure { --d: 50vw; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ball img { transition: none; } }
