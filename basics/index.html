@@ -31,6 +31,7 @@
   .pages { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 48px; padding:32px 24px 24px; border-top:1px solid var(--line); }
   .pages h2 { margin:0 0 10px; font:700 12px/1.6 'Space Mono',ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
   .pages ol { margin:0; padding:0; list-style:none; } .pages li { padding:8px 0; } .pages li a { font-weight:700; text-underline-offset:4px; } .pages li span { display:block; color:var(--dim); }
+  .pages small { grid-column:1/-1; font-size:12px; color:var(--dim); }
   .pages a:hover, .pages [aria-current] { color:var(--lime); } .pages [aria-current] { text-decoration:none; }
   .pages p { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:4px 32px; margin:0; padding-top:18px; border-top:1px solid var(--line); } .pages p a { padding:6px 0; font-weight:700; }
   @media (max-width:720px) { .pages { grid-template-columns:minmax(0,1fr); padding:24px 16px; } }
@@ -418,6 +419,7 @@
   <nav aria-labelledby="f-sims"><h2 id="f-sims">Simulations</h2><ol><li><a href="/fall/">The Fall</a><span>One real-time fall into a black hole, every hour</span></li><li><a href="/inner-horizon/">The Inner Horizon</a><span>The space between a black hole’s two horizons</span></li><li><a href="/neutron-lens/">The Neutron Lens</a><span>Two neutron stars collide, and you are one of them</span></li><li><a href="/astronaut/">The Astronaut</a><span>Watch two stars become a black hole, then fall in</span></li></ol></nav>
   <nav aria-labelledby="f-expl"><h2 id="f-expl">Explanations</h2><ol><li><a href="/basics/" aria-current="page">Black Hole Basics</a><span>What a black hole is, how big they get, and how we know</span></li><li><a href="/formation/">How a Black Hole Is Formed</a><span>A three-minute film, and the story behind it</span></li><li><a href="/naked-singularity/">Naked Singularity</a><span>What if there were no horizon to hide the centre?</span></li><li><a href="/code/">The Simulation Code</a><span>The equations and programs behind the simulations</span></li></ol></nav>
   <p><a href="/">The Singularity</a><a href="https://egodeathsquad.au/">egodeathsquad.au</a></p>
+  <small>Claude, an AI made by Anthropic, was involved in producing this website.</small>
 </footer>
   <p class="credit">Collapse sequence informed by ScienceClic English, “Visualizing the birth of a Black Hole” (simulation Alessandro Roussel); rendered here in CSS, no footage used. Figures: Schwarzschild radii from r<sub>s</sub> = 2GM/c²; Hawking temperature and lifetime from the standard formulae; Sgr A* mass from Genzel/Ghez; M87* mass and GW150914 parameters from the EHT and LIGO collaborations.</p>
 </div>
