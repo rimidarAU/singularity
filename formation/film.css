@@ -98,8 +98,6 @@ html:not(.js) .title { pointer-events: none; bottom: 110px; }
 .more { padding-block: 48px; background: var(--black); }
 summary { cursor: pointer; font-weight: 700; font-size: 22px; padding: 16px 0; }
 details p { margin: 0 0 16px; max-width: 40em; }
-footer { display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 20px var(--side) 40px; }
-footer a { padding: 9px 0; }
 
 @media (max-width: 820px) {
   .hero video { object-position: 70% 0; }
