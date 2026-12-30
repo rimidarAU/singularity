@@ -19,7 +19,7 @@
     if (!skip) return { n: hourly(hour), next: hourly(hour + 1), sec: now % 3600 };
     var s = skip.at + now - skip.from;
     if (s >= 3600) { skip = null; return where(); }
-    return { n: skip.n, next: hourly(hour + 1), sec: s };
+    return { n: skip.n, next: hourly(hour), sec: s };           // after a replay, the live fall comes back
   }
   function go(n, sec) { skip = { n: n, at: Math.max(0, Math.min(3599, sec)), from: Date.now() / 1000 }; look.yaw = look.pitch = 0; words = ''; tick(); }
 
@@ -86,10 +86,10 @@
     var w = where(), f = fall(w.n), sec = w.sec, inBreak = sec >= I.FALL, g = inBreak ? fall(w.next) : f, e = I.state(f, Math.min(sec, I.STOP)), over = sec >= I.STOP;
     var V = window.View && View.eye(f, e), big = V ? Math.exp(V.h - View.drawn(f, V)) : 1, lens = big > 1.05 ? [['Outside sky magnified', (big < 10 ? big.toFixed(1) : big < 1e4 ? whole(big) : sci(big)) + ' times']] : [];
     stage.classList.toggle('bumper', inBreak); sky.hidden = inBreak; bump.hidden = !inBreak;
-    var s = inBreak ? 'The next fall begins in ' + mmss(I.HOUR - sec) : say(f, e, sec);
+    var s = inBreak ? (skip ? 'This replay ends in ' : 'The next fall begins in ') + mmss(I.HOUR - sec) : say(f, e, sec);
     if (s !== words) { el('line').setAttribute('aria-live', inBreak ? 'off' : 'polite'); text('line', s); }
     words = s;
-    text('kind', (inBreak ? 'Next: ' : '') + NAMES[g.kind] + ', ' + whole(g.mass / 1e6) + ' million Suns');
+    text('kind', (inBreak ? skip ? 'Live this hour: ' : 'Next: ' : '') + NAMES[g.kind] + ', ' + whole(g.mass / 1e6) + ' million Suns');
     if (inBreak) facts([['Simulation', 'No. ' + whole(g.n + 1) + ' of 10,000,000'], ['Outer horizon at', mmss(g.cross)], ['Arrives on', g.bright ? 'The bright side' : 'The still side']]);
     else if (over) facts([['Known physics', 'Has run out'], ['Time left', 'Less than any clock could measure'], ['Passed outside since the start', past(I.outside(f, e))]].concat(lens));
     else if (sec >= I.SLOW) {

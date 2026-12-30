@@ -17,7 +17,7 @@
     if (!skip) return { n: F.forHour(hour), next: F.forHour(hour + 1), sec: now % 3600 };
     var s = skip.at + now - skip.from;
     if (s >= 3600) { skip = null; return where(); }
-    return { n: skip.n, next: F.forHour(hour + 1), sec: s };
+    return { n: skip.n, next: F.forHour(hour), sec: s };           // after a replay, the live fall comes back
   }
   function go(n, sec) { skip = { n: n, at: Math.max(0, Math.min(3599, sec)), from: Date.now() / 1000 }; look.yaw = look.pitch = 0; words = ''; tick(); }
 
@@ -59,10 +59,10 @@
   function tick() {
     var w = where(), f = fall(w.n), sec = w.sec, inBreak = sec >= F.FALL, g = inBreak ? fall(w.next) : f, r = F.radius(f, sec);
     stage.classList.toggle('bumper', inBreak); sky.hidden = inBreak; bump.hidden = !inBreak;
-    var s = inBreak ? 'The next fall begins in ' + mmss(3600 - sec) : say(f, r, sec);
+    var s = inBreak ? (skip ? 'This replay ends in ' : 'The next fall begins in ') + mmss(3600 - sec) : say(f, r, sec);
     if (inBreak) { text('line', s); el('line').setAttribute('aria-live', 'off'); } else if (s !== words) { el('line').setAttribute('aria-live', 'polite'); text('line', s); }
     words = s;
-    text('kind', (inBreak ? 'Next: ' : '') + NAMES[g.kind] + ', ' + whole(g.mass / 1e6) + ' million Suns');
+    text('kind', (inBreak ? skip ? 'Live this hour: ' : 'Next: ' : '') + NAMES[g.kind] + ', ' + whole(g.mass / 1e6) + ' million Suns');
     if (inBreak) facts([['Simulation', 'No. ' + whole(g.n + 1) + ' of 10,000,000'], ['Starts from', km(g.start * g.mass * F.KM)], ['Reaches the horizon after', mmss(g.cross)]]);
     else facts([['Distance to the centre', km(r * f.mass * F.KM)], sec < f.cross ? ['Event horizon in', mmss(f.cross - sec)] : ['Past the event horizon for', mmss(sec - f.cross)], ['Time left', mmss(F.FALL - sec)], ['Stretch, head to feet', pullWords(pull(f, r))]]);
     if (!dragging) scrub.value = sec;
