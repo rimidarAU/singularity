@@ -162,7 +162,7 @@
     gauge.style.transform = 'translateY(' + (g * 88 / 0.4).toFixed(2) + 'vh)';
   }
   document.addEventListener('visibilitychange', function () {
-    document.title = document.hidden ? 'You are still here' : 'Naked singularity';
+    document.title = document.hidden ? 'You are still here' : 'Naked Singularity';
   });
 
   /* ---- main ---- */
