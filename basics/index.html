@@ -96,6 +96,8 @@
   .eq sub, .eq sup { font-size:.65em; }
   .vis { position:relative; min-height:360px; border-left:1px solid var(--line); overflow:hidden; background:#000; display:grid; place-items:center; }
   .cap { position:absolute; left:16px; bottom:12px; color:var(--dim); font-size:11px; line-height:1.4; z-index:2; max-width:60%; }
+  .map-cap { left:40px; bottom:30px; }
+  .wide-map { display:block; }
   .vis.block { display:block; min-height:0; place-items:unset; }
   .strip { width:100%; }
   .tw { overflow-x:auto; }
@@ -105,6 +107,8 @@
   th { color:var(--dim); font-weight:700; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
   td.n { font-variant-numeric:tabular-nums; color:var(--text); white-space:nowrap; }
   td.hi { color:var(--lime); }
+  .also { margin-left:8px; }
+  .small-map { display:none; }
   .note { border-left:3px solid var(--pink); padding:10px 14px; margin:0 0 14px; max-width:56ch; color:var(--text); background:var(--panel); }
   .note.c { border-left-color:var(--cyan); }
 
@@ -160,12 +164,26 @@
     .cell:nth-child(-n+3) { border-bottom:1px solid var(--line); }
     .cell .body-disc, .cell .lens { transform:translate(0,6%) scale(.82); }
     .cell .lens { transform:translate(-50%,-44%) scale(.82); }
+    /* captions sit below the pictures, not on them */
+    .vis { align-content:center; gap:20px; padding:24px 0 16px; }
+    .vis.block { padding:0; }
+    .cap, .map-cap { position:relative; left:auto; bottom:auto; justify-self:stretch; max-width:none; padding:0 16px; }
+    .map-cap { padding:0; }
     .end { grid-template-columns:1fr; }
     .status, footer, .hero, .copy, .head, .end, .addendum, .credit { padding-left:16px; padding-right:16px; }
     th, td { padding-left:16px; padding-right:16px; }
     .tl { padding-left:16px; padding-right:16px; }
     .hole { top:42%; }
-    .cap { max-width:90%; }
+  }
+  @media (max-width:600px) {
+    /* the size table fits without swiping, and the collapse diagram has its own drawing with readable labels */
+    .tw table { min-width:0; }
+    th, td { padding-left:8px; padding-right:8px; } th:first-child, td:first-child { padding-left:16px; } th:last-child, td:last-child { padding-right:12px; }
+    th { letter-spacing:.06em; } .also { display:block; margin-left:0; white-space:normal; }
+    .wide-map { display:none; } .small-map { display:block; }
+  }
+  @media (max-width:360px) {
+    table { font-size:11.5px; } th { font-size:10px; letter-spacing:0; }
   }
 </style>
 </head>
@@ -207,8 +225,8 @@
           <tr><td>Earth</td><td class="n">6.0 × 10<sup>24</sup> kg</td><td class="n hi">8.9 mm</td></tr>
           <tr><td>Sun</td><td class="n">1 M<sub>☉</sub></td><td class="n hi">2.95 km</td></tr>
           <tr><td>Typical stellar black hole</td><td class="n">10 M<sub>☉</sub></td><td class="n hi">30 km</td></tr>
-          <tr><td>Sagittarius A* (Milky Way centre)</td><td class="n">4.3 × 10<sup>6</sup> M<sub>☉</sub></td><td class="n hi">1.3 × 10<sup>7</sup> km &nbsp;(18 solar radii)</td></tr>
-          <tr><td>M87* (first imaged)</td><td class="n">6.5 × 10<sup>9</sup> M<sub>☉</sub></td><td class="n hi">1.9 × 10<sup>10</sup> km &nbsp;(~130 au)</td></tr>
+          <tr><td>Sagittarius A* (Milky Way centre)</td><td class="n">4.3 × 10<sup>6</sup> M<sub>☉</sub></td><td class="n hi">1.3 × 10<sup>7</sup> km <span class="also">(18 solar radii)</span></td></tr>
+          <tr><td>M87* (first imaged)</td><td class="n">6.5 × 10<sup>9</sup> M<sub>☉</sub></td><td class="n hi">1.9 × 10<sup>10</sup> km <span class="also">(~130 au)</span></td></tr>
           </tbody>
         </table></div>
       </div>
@@ -263,7 +281,7 @@
             <text x="14" y="300" fill="#e0702a">ACCRETION DISC</text>
           </g>
           <g stroke="#2B2B2F" stroke-width="1">
-            <line x1="316" y1="32" x2="210" y2="20"/><line x1="316" y1="78" x2="210" y2="116"/><line x1="316" y1="124" x2="210" y2="156"/><line x1="316" y1="170" x2="210" y2="174"/><line x1="316" y1="216" x2="214" y2="210"/>
+            <line x1="316" y1="32" x2="210" y2="102"/><line x1="316" y1="78" x2="210" y2="116"/><line x1="316" y1="124" x2="210" y2="156"/><line x1="316" y1="170" x2="210" y2="174"/><line x1="316" y1="216" x2="214" y2="210"/>
           </g>
         </svg>
         <div class="cap">Radii for a non-spinning (Schwarzschild) black hole, to scale with each other.</div>
@@ -285,7 +303,7 @@
         <p class="dim">Density fluctuations in the first second after the Big Bang might have produced black holes of almost any mass. None has been confirmed. If they exist, small ones would be evaporating now (see 05).</p>
       </div>
       <div class="vis" aria-hidden="true" style="padding:24px;background:var(--panel)">
-        <svg viewBox="0 0 1000 360" style="width:100%;height:auto;display:block">
+        <svg class="wide-map" viewBox="0 0 1000 360" style="width:100%;height:auto">
           <defs><pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#C8FF2E" opacity=".35"/><circle cx="4" cy="4" r=".8" fill="#C8FF2E" opacity=".2"/></pattern></defs>
           <path d="M60 60 C 260 60, 420 100, 560 180 C 420 260, 260 300, 60 300 Z" fill="url(#grain)"/>
           <path d="M60 60 C 260 60, 420 100, 560 180" fill="none" stroke="#C8FF2E" stroke-width="2.5"/>
@@ -301,7 +319,19 @@
             <text x="300" y="215" fill="#9A9A92" font-size="11">light escaping</text><text x="470" y="150" fill="#9A9A92" font-size="11">light trapped</text><text x="905" y="352" fill="#EDEDE6">TIME</text>
           </g>
         </svg>
-        <div class="cap" style="left:40px;bottom:30px">Spacetime diagram of a collapse. The horizon (red) forms inside the star before the surface reaches it; the singularity (pink) lies in the future of everything inside.</div>
+        <svg class="small-map" viewBox="0 0 332 252" style="width:100%;height:auto">
+          <path d="M5 42 C 76 42, 133 70, 183 126 C 133 182, 76 210, 5 210 Z" fill="#C8FF2E" fill-opacity=".07"/>
+          <path d="M5 42 C 76 42, 133 70, 183 126 C 133 182, 76 210, 5 210" fill="none" stroke="#C8FF2E" stroke-width="1.5"/>
+          <path d="M325 91 L 169 91 L 140 126 L 169 161 L 325 161" fill="#FF3B3B" fill-opacity=".08" stroke="#FF3B3B" stroke-width="1.5"/>
+          <polyline points="183.0,126 190.1,120 197.2,132 204.3,120 211.4,132 218.5,120 225.6,132 232.7,120 239.8,132 246.9,120 254.0,132 261.1,120 268.2,132 275.3,120 282.4,132 289.5,120 296.6,132 303.7,120 310.8,132 317.9,120 325.0,126" fill="none" stroke="#FF2D95" stroke-width="1.5"/>
+          <g stroke="#9A9A92" stroke-width="1"><line x1="91" y1="140" x2="133" y2="63"/><line x1="112" y1="133" x2="147" y2="67"/><line x1="91" y1="112" x2="133" y2="189"/><line x1="112" y1="119" x2="147" y2="186"/><line x1="151" y1="122" x2="176" y2="116"/><line x1="158" y1="140" x2="183" y2="137"/><line x1="172" y1="141" x2="190" y2="172"/><line x1="133" y1="189" x2="133" y2="204"/></g>
+          <line x1="5" y1="231" x2="325" y2="231" stroke="#EDEDE6" stroke-width="1.2"/><polygon points="327,231 319,227 319,235" fill="#EDEDE6"/>
+          <g font-family="Space Mono, monospace" font-size="11" font-weight="700">
+            <text x="5" y="32" fill="#C8FF2E">SURFACE OF THE STAR</text><text x="183" y="83" fill="#FF3B3B">EVENT HORIZON</text><text x="194" y="110" fill="#FF2D95">SINGULARITY</text>
+            <text x="104" y="217" fill="#9A9A92">Light escaping</text><text x="184" y="184" fill="#9A9A92">Light trapped</text><text x="325" y="248" text-anchor="end" fill="#EDEDE6">TIME</text>
+          </g>
+        </svg>
+        <div class="cap map-cap">Spacetime diagram of a collapse. The horizon (red) forms inside the star before the surface reaches it; the singularity (pink) lies in the future of everything inside.</div>
       </div>
     </div>
   </section>
