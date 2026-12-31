@@ -98,13 +98,17 @@
 
   /* ---- memory: what you read is reworded once it is out of sight ---- */
   var MEMORY = {
+    'Cosmic censorship': ['Cosmic confession'],
+    'The decency hypothesis': ['The hunger hypothesis'],
+    'Physics does not break at a naked singularity. Physics continues. That is the problem: it continues from a point where it cannot tell you what happens next.': ['Physics does not break at a naked singularity. Physics begs. That is the problem: it begs at a point that can hear it.'],
+    'It has no edge.': ['You have no edge.'],
     'is a courtesy.': ['was a courtesy.', 'was never here.'],
     'Nothing stalls.': ['Something stalls.', 'You stalled.'],
     'stop': ['keep'],
     'answering.': ['answering.', 'asking.'],
     'There is no safe distance': ['There was a safe distance', 'You were the safe distance'],
     'Compactness: 100%': ['Compactness: 101%', 'Compactness: you'],
-    'Nothing you see here is the hole. It is the light that nearly escaped.': ['Nothing you see here is the light. It is the hole that nearly escaped.', 'Nothing here sees you. It is the hole that escaped.']
+    'Nothing you see here is the hole. It is the light that nearly escaped.': ['Nothing you see here is the light. It is the hole that nearly escaped.', 'That was never a hole. It was closed.']
   };
   function remember() {
     if (!window.IntersectionObserver) return;
@@ -165,9 +169,92 @@
     document.title = document.hidden ? 'You are still here' : 'Naked Singularity';
   });
 
+  /* ---- dread: everything here stays in the page; nothing is stored or sent ---- */
+  var UNDER = ['it was not hidden from us.', 'we covered it', 'because it asked us', '', 'to stop', 'looking first.', 'nobody could.', 'it is patient', '', 'it has', 'learned the shape of', 'a person reading.', 'hold still.'];
+  var WHISPERS = [
+    ['nothing is wrong yet', 'you can keep reading'],
+    ['it noticed when you stopped', 'something on this page is not text', 'that line was different before'],
+    ['you are easier to find when you hold still', 'it is reading at the same speed as you', 'do not say the next line aloud'],
+    ['it is using your eyes to see this room', 'do not check behind you', 'it was never further away than this']
+  ];
+  var gazes = [], whisper = null, tally = null, start = Date.now(), moved = Date.now(), left = 0, said = {}, stop = { s: 0, at: '' };
+  function make(tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; parent.appendChild(e); return e; }
+  function awaken() {
+    var bars = document.querySelectorAll('.wall i');
+    for (var i = 0; i < bars.length; i++) bars[i].textContent = UNDER[i] || '';
+    var holes = document.querySelectorAll('.hero .hole');
+    for (i = 0; i < holes.length; i++) {
+      var g = make('div', 'gaze', holes[i]);
+      make('div', 'white', g);
+      gazes.push({ el: g, ball: make('div', 'ball', g), hole: holes[i], turn: holes[i].parentNode === again ? -1 : 1 });
+    }
+    whisper = make('div', 'whisper', document.body);
+    whisper.setAttribute('aria-hidden', 'true');
+    make('span', '', whisper);
+    tally = document.createElement('div');
+    tally.className = 'tally';
+    for (i = 0; i < 4; i++) make('p', '', tally);
+    again.parentNode.insertBefore(tally, again);
+    window.addEventListener('pointermove', watch, { passive: true });
+    window.addEventListener('pointerdown', watch, { passive: true });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) left++; moved = Date.now(); });
+    setInterval(tick, 1000);
+  }
+  var look = 0;
+  function watch(e) {
+    look = Date.now();
+    gazes.forEach(function (g) {
+      var r = g.hole.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
+      var d = Math.max(1, Math.sqrt(dx * dx + dy * dy)), k = Math.min(1, d / 300) * r.width * g.turn;
+      g.ball.style.setProperty('--gx', (dx / d * k * 0.2).toFixed(1) + 'px');
+      g.ball.style.setProperty('--gy', (dy / d * k * 0.07).toFixed(1) + 'px');
+    });
+  }
+  function span(s) { var m = Math.floor(s / 60), r = s % 60; return (m ? m + (m === 1 ? ' minute' : ' minutes') + (r ? ' and ' : '') : '') + (r || !m ? r + (r === 1 ? ' second' : ' seconds') : ''); }
+  function where() {
+    var mid = window.innerHeight / 2, names = { censorship: 'the horizon', exposure: 'the exposure', cauchy: 'the equations', diagram: 'the diagram', litany: 'the litany' };
+    for (var id in names) { var r = document.getElementById(id).getBoundingClientRect(); if (r.top < mid && r.bottom > mid) return names[id]; }
+    return '';
+  }
+  function tick() {
+    if (document.hidden) return;
+    var now = Date.now(), still = Math.round((now - moved) / 1000), i;
+    /* the pointer has gone quiet: it looks back at the reader */
+    if (now - look > 2500) gazes.forEach(function (g) { g.ball.style.setProperty('--gx', '0px'); g.ball.style.setProperty('--gy', '0px'); });
+    gazes.forEach(function (g) {
+      var r = g.hole.getBoundingClientRect(), mid = r.top + r.height / 2;
+      g.el.classList.toggle('open', mid > 0 && mid < window.innerHeight);
+      g.ball.style.setProperty('--pupil', (15 + Math.min(12, still * 0.5)).toFixed(1) + '%');
+    });
+    var at = where();
+    if (at && still > stop.s) stop = { s: still, at: at };
+    if (still === 9 || (still > 9 && still % 24 === 9)) {
+      var pool = WHISPERS[Math.min(3, Math.floor(seen * 4))].filter(function (w) { return !said[w]; });
+      if (pool.length) { var w = pool[Math.floor(Math.random() * pool.length)]; said[w] = 1; whisper.firstChild.textContent = w; whisper.classList.add('on'); }
+    } else if (still % 24 === 18) whisper.classList.remove('on');
+    var p = tally.children;
+    p[0].textContent = 'You have been looking at it for ' + span(Math.round((now - start) / 1000)) + '.';
+    p[1].textContent = stop.s > 4 ? 'You stopped longest at ' + stop.at + ': ' + span(stop.s) + '.' : 'You never stopped for long. It noticed that too.';
+    p[2].textContent = left ? 'You looked away ' + (left === 1 ? 'once' : left + ' times') + '.' : 'You have not looked away.';
+    p[3].textContent = 'It has not looked away either.';
+  }
+
+  /* a heartbeat under the drone, quickening with depth */
+  function beat() {
+    if (on && audio && audio.ctx.state === 'running') {
+      [0, 0.24].forEach(function (d, i) {
+        var t = audio.ctx.currentTime + 0.05 + d, o = audio.ctx.createOscillator(), g = audio.ctx.createGain();
+        o.frequency.setValueAtTime(62, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.16);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime((i ? 0.5 : 0.8) * (0.35 + seen * 0.65), t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+        o.connect(g); g.connect(audio.master); o.start(t); o.stop(t + 0.3);
+      });
+    }
+    setTimeout(beat, 1250 - seen * 550);
+  }
+
   /* ---- main ---- */
   function update() {
-    var max = Math.max(1, root.scrollHeight - again.offsetHeight - window.innerHeight);
+    var max = Math.max(1, root.scrollHeight - again.offsetHeight - tally.offsetHeight - window.innerHeight);
     var p = Math.min(1, Math.max(0, window.scrollY / max));
     if (p > seen) { seen = p; recorrupt(); tuneAudio(seen); }
     root.style.setProperty('--decay', seen.toFixed(4));
@@ -176,8 +263,11 @@
   }
   collect();
   unsettle();
+  awaken();
   remember();
-  window.addEventListener('scroll', update, { passive: true });
+  beat();
+  window.addEventListener('scroll', function () { moved = Date.now(); whisper.classList.remove('on'); update(); }, { passive: true });
   window.addEventListener('resize', update);
   update();
+  tick();
 })();
