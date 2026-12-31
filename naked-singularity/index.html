@@ -259,8 +259,18 @@
   .whisper { position:fixed; bottom:9vh; left:24px; right:24px; text-align:center; pointer-events:none; z-index:20; opacity:0; transition:opacity .5s linear; }
   .whisper.on { opacity:1; transition:opacity 3.5s linear; }
   .whisper span { display:inline-block; padding:4px 12px; background:#0A0A0B; color:#d9a3b4; font:italic 16px/1.4 'Times New Roman',serif; }
+  .hole .gaze { scale:var(--near,1); transition:clip-path 3.2s cubic-bezier(.5,0,.2,1), scale 1.1s linear; }
+  .gaze .ball, .peep .ball { will-change:translate; }
+  .peep { position:absolute; z-index:1; aspect-ratio:1; pointer-events:none; clip-path:ellipse(50% 0% at 50% 50%); transition:clip-path 1.8s cubic-bezier(.5,0,.2,1); }
+  .peep.open { clip-path:ellipse(50% 27% at 50% 50%); }
+  .d7 .peep { filter:invert(1) hue-rotate(180deg); }
+  .peep .white { position:absolute; inset:0; background:radial-gradient(ellipse 50% 27%, #b9ac9c 0 40%, #7c4a40 76%, #2a0a0d 100%); }
+  .peep .ball { position:absolute; left:50%; top:50%; width:50%; aspect-ratio:1; margin:-25% 0 0 -25%; border-radius:50%; translate:var(--gx,0px) var(--gy,0px); transition:translate .5s cubic-bezier(.2,.8,.2,1); background:radial-gradient(circle, #000 0 34%, #6a1820 40%, #2a070b 66%, #000 71%); }
+  .closing { position:fixed; inset:0; pointer-events:none; z-index:19; opacity:var(--dark,0); transition:opacity 1.2s linear; background:radial-gradient(ellipse 75% 65%, transparent 45%, #000 100%); }
+  .d3 .copy { animation:lung 5.5s ease-in-out infinite; }
+  @keyframes lung { 0%,100% { scale:1; } 45% { scale:1.014 1.022; } }
 
-  @media (prefers-reduced-motion:reduce) { * { animation:none !important; } .roll { rotate:none; } .wall, .failring, .tear, .lit .lines div, .lit .lines div:nth-child(2n) { translate:none; } .gauge { display:none; } .gaze, .gaze .ball, .whisper, .whisper.on { transition:none; } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; } .roll { rotate:none; } .wall, .failring, .tear, .lit .lines div, .lit .lines div:nth-child(2n) { translate:none; } .gauge { display:none; } .gaze, .gaze .ball, .whisper, .whisper.on, .peep, .peep .ball, .closing { transition:none; } .hole .gaze { scale:none; transition:none; } }
   @media (max-width:820px) {
     .body, #cauchy .body { grid-template-columns:1fr; }
     .vis { border-left:0; border-top:1px solid var(--line); min-height:300px; }

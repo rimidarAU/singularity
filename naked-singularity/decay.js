@@ -66,8 +66,8 @@
     for (var i = 0; i < d.length; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
     var noise = ctx.createBufferSource(); noise.buffer = buf; noise.loop = true;
     var nG = ctx.createGain(); nG.gain.value = 0; noise.connect(nG); nG.connect(filt); noise.start();
-    filt.connect(trem); trem.connect(master); master.connect(ctx.destination); lfo.start();
-    return { ctx: ctx, master: master, filt: filt, lfo: lfo, lfoG: lfoG, oscs: oscs, nG: nG };
+    var duck = ctx.createGain(); filt.connect(trem); trem.connect(duck); duck.connect(master); master.connect(ctx.destination); lfo.start();
+    return { ctx: ctx, master: master, duck: duck, filt: filt, lfo: lfo, lfoG: lfoG, oscs: oscs, nG: nG };
   }
   function tuneAudio(p) {
     if (!audio) return;
@@ -98,6 +98,12 @@
 
   /* ---- memory: what you read is reworded once it is out of sight ---- */
   var MEMORY = {
+    "In an ordinary collapse the horizon forms first. The singularity arrives afterwards, already wrapped, and no signal from it can reach anyone outside. Whatever the equations do at infinite density, the universe is spared the sight. Penrose named this hope": ["In an ordinary collapse the horizon forms first. This was not an ordinary collapse. It arrived wrapped, and it unwrapped itself slowly, so that we would understand it was a choice. We named our last hope"],
+    ": every singularity comes dressed.": [": it had not heard of it."],
+    "It is a conjecture, not a theorem. Nobody has proved that nature obeys it. Spin a black hole too fast, or load it with too much charge, and the formula for the horizon radius asks for the square root of a negative number. There is no horizon to form. The thing at the centre is simply": ["It was a conjecture. Then one of us looked, and would not stop describing it, and after that the rest of us did not need to look. We closed our eyes and it was still in front of us. The thing at the centre is simply"],
+    ", in plain view, like an open wound in the sky.": [", on the inside of the lid."],
+    "At a black hole you watch things slow, redden and freeze at the edge; the horizon hides the ending. Here there is no edge. Light leaves the centre and arrives. Objects falling in do not freeze; they reach the point of infinite curvature while you watch, and the light of that arrival comes back out to you, not redshifted to nothing but": ["You watched it slow, redden and freeze, and you thought the edge was hiding it. It was waiting at the edge. It has had a long time to learn what a face is. Now you are close enough, and the light coming off yours is"],
+    ", piled up, every moment of the collapse delivered at once.": [", piled up, every moment of you delivered at once."],
     'Cosmic censorship': ['Cosmic confession'],
     'The decency hypothesis': ['The hunger hypothesis'],
     'Physics does not break at a naked singularity. Physics continues. That is the problem: it continues from a point where it cannot tell you what happens next.': ['Physics does not break at a naked singularity. Physics begs. That is the problem: it begs at a point that can hear it.'],
@@ -166,7 +172,7 @@
     gauge.style.transform = 'translateY(' + (g * 88 / 0.4).toFixed(2) + 'vh)';
   }
   document.addEventListener('visibilitychange', function () {
-    document.title = document.hidden ? 'You are still here' : 'Naked Singularity';
+    document.title = document.hidden ? 'Where did you go?' : 'Naked Singularity';
   });
 
   /* ---- dread: everything here stays in the page; nothing is stored or sent ---- */
@@ -200,9 +206,32 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) left++; moved = Date.now(); });
     setInterval(tick, 1000);
   }
+  /* others, in the dark: [left %, top %, width px] */
+  var CROWD = {
+    '.lit': [[6,8,96],[84,12,120],[15,30,60],[91,38,72],[3,52,110],[80,60,64],[12,76,130],[70,86,80],[88,82,104],[40,3,56],[60,92,60],[28,90,72],[24,14,48],[72,4,66]],
+    '.after': [[8,8,90],[70,4,120],[40,20,60],[86,30,76],[18,44,130],[58,40,70],[78,66,110],[4,74,64],[32,72,84],[50,60,50],[92,84,60],[62,84,96]]
+  };
+  var crowds = [], closing = null;
+  function gather() {
+    for (var sel in CROWD) {
+      var home = document.querySelector(sel), list = [];
+      CROWD[sel].forEach(function (c) {
+        var e = make('div', 'peep', home);
+        e.setAttribute('aria-hidden', 'true');
+        e.style.left = 'min(' + c[0] + '%, calc(100% - ' + Math.round(c[2] * 0.7) + 'px))'; e.style.top = c[1] + '%';
+        e.style.width = 'clamp(' + Math.round(c[2] * 0.55) + 'px, ' + (c[2] / 12).toFixed(1) + 'vw, ' + c[2] + 'px)';
+        make('div', 'white', e);
+        list.push(e);
+        gazes.push({ el: e, ball: make('div', 'ball', e), hole: e, turn: 1, small: true });
+      });
+      crowds.push({ home: home, list: list, n: 0 });
+    }
+    closing = make('div', 'closing', document.body);
+    closing.setAttribute('aria-hidden', 'true');
+  }
   var look = 0;
   function watch(e) {
-    look = Date.now();
+    look = Date.now(); closing.style.setProperty('--dark', '0');
     gazes.forEach(function (g) {
       var r = g.hole.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
       var d = Math.max(1, Math.sqrt(dx * dx + dy * dy)), k = Math.min(1, d / 300) * r.width * g.turn;
@@ -221,7 +250,19 @@
     var now = Date.now(), still = Math.round((now - moved) / 1000), i;
     /* the pointer has gone quiet: it looks back at the reader */
     if (now - look > 2500) gazes.forEach(function (g) { g.ball.style.setProperty('--gx', '0px'); g.ball.style.setProperty('--gy', '0px'); });
+    /* they open one by one while the reader is among them, and shut when left */
+    crowds.forEach(function (c) {
+      var r = c.home.getBoundingClientRect(), near = r.top < window.innerHeight * 0.75 && r.bottom > window.innerHeight * 0.25;
+      c.n = near ? Math.min(c.list.length, c.n + 1 + Math.floor(still / 3)) : 0;
+      c.list.forEach(function (e, i) { e.classList.toggle('open', i < c.n); });
+    });
+    /* held still: the edges darken, the sound drops to the heartbeat, the eye comes nearer */
+    var quiet = Math.min(still, Math.round((now - look) / 1000));
+    closing.style.setProperty('--dark', quiet > 5 ? Math.min(0.8, (quiet - 5) * 0.05).toFixed(2) : '0');
+    if (audio) audio.duck.gain.setTargetAtTime(still > 7 ? 0.06 : 1, audio.ctx.currentTime, still > 7 ? 1.2 : 0.25);
     gazes.forEach(function (g) {
+      if (g.small) return;
+      g.el.style.setProperty('--near', (1 + Math.min(0.5, Math.max(0, still - 5) * 0.03)).toFixed(3));
       var r = g.hole.getBoundingClientRect(), mid = r.top + r.height / 2;
       g.el.classList.toggle('open', mid > 0 && mid < window.innerHeight);
       g.ball.style.setProperty('--pupil', (15 + Math.min(12, still * 0.5)).toFixed(1) + '%');
@@ -236,7 +277,7 @@
     p[0].textContent = 'You have been looking at it for ' + span(Math.round((now - start) / 1000)) + '.';
     p[1].textContent = stop.s > 4 ? 'You stopped longest at ' + stop.at + ': ' + span(stop.s) + '.' : 'You never stopped for long. It noticed that too.';
     p[2].textContent = left ? 'You looked away ' + (left === 1 ? 'once' : left + ' times') + '.' : 'You have not looked away.';
-    p[3].textContent = 'It has not looked away either.';
+    p[3].textContent = left ? 'It did not.' : 'It has not looked away either.';
   }
 
   /* a heartbeat under the drone, quickening with depth */
@@ -264,6 +305,7 @@
   collect();
   unsettle();
   awaken();
+  gather();
   remember();
   beat();
   window.addEventListener('scroll', function () { moved = Date.now(); whisper.classList.remove('on'); update(); }, { passive: true });
