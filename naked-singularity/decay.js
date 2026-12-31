@@ -187,14 +187,56 @@
   ];
   var gazes = [], whisper = null, tally = null, start = Date.now(), moved = Date.now(), left = 0, said = {}, stop = { s: 0, at: '' };
   function make(tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; parent.appendChild(e); return e; }
+  /* one eye on an n by n grid: a stepped lid, dithered corners, a ring and a pupil */
+  var NS = 'http://www.w3.org/2000/svg';
+  function cells(n, test) {
+    var c = (n - 1) / 2, d = '', x, y, run;
+    for (y = 0; y < n; y++) for (x = 0; x < n; x++) {
+      if (!test(x - c, y - c)) continue;
+      for (run = 1; x + run < n && test(x + run - c, y - c); run++);
+      d += 'M' + x + ' ' + y + 'h' + run + 'v1h-' + run + 'z'; x += run;
+    }
+    return d;
+  }
+  function layer(cls, parent, n) {
+    var s = document.createElementNS(NS, 'svg'); s.setAttribute('class', cls); s.setAttribute('viewBox', '0 0 ' + n + ' ' + n); parent.appendChild(s); return s;
+  }
+  function ink(svg, colour, d) { var e = document.createElementNS(NS, 'path'); e.setAttribute('fill', colour); e.setAttribute('d', d); svg.appendChild(e); return e; }
+  function drawEye(parent, n, kind, rays) {
+    var W = rays ? n * 0.42 : (n - 1) / 2, H = W * (kind === 2 ? 0.36 : 0.5), t = rays ? 2 : 1, R = Math.max(2, W * 0.36);
+    function lid(x, y, inset) { var w = W - inset * 1.6, u = Math.abs(x) / w; return u <= 1 && Math.abs(y) <= (H - inset) * Math.cos(u * Math.PI / 2) + 0.25; }
+    var back = layer('white', parent, n), ball = layer('ball', parent, n);
+    if (rays) ink(back, '#000', cells(n, function (x, y) {
+      var a = Math.atan2(y, x) * 180 / Math.PI, step = Math.round(a / 22.5) * 22.5, r = Math.sqrt(x * x + y * y), off = r * Math.abs(Math.sin((a - step) * Math.PI / 180));
+      return Math.abs(Math.sin(step * Math.PI / 180)) > 0.3 && off < 1.1 && r > W * 0.8 && r < W * (step % 45 ? 0.94 : 1.12);
+    }));
+    ink(back, '#000', cells(n, function (x, y) { return lid(x, y, 0); }));
+    ink(back, '#fff', cells(n, function (x, y) {
+      if (!lid(x, y, 0)) return false;
+      return !lid(x, y, t) || (Math.abs(x) > W * 0.56 && lid(x, y, t * 2) && (Math.round(x) + Math.round(y)) % 2 === 0);
+    }));
+    ink(ball, '#fff', cells(n, function (x, y) { var r = Math.sqrt(x * x + y * y); return r <= R && !(rays && r > R * 0.74 && r < R * 0.86); }));
+    var pupil = ink(ball, '#000', '');
+    var g = { ball: ball, unit: n, size: -1, dilate: function (k) {
+      var r = Math.max(1, Math.round(R * (0.28 + 0.3 * k)));
+      if (r === g.size) return; g.size = r;
+      pupil.setAttribute('d', cells(n, function (x, y) {
+        if (kind === 1) return Math.abs(x) / Math.max(0.6, r * 0.5) + Math.abs(y) / (R * 0.95) <= 1;
+        return Math.abs(x) + Math.abs(y) <= r + 0.5;
+      }));
+    } };
+    g.dilate(0);
+    return g;
+  }
   function awaken() {
     var bars = document.querySelectorAll('.wall i');
     for (var i = 0; i < bars.length; i++) bars[i].textContent = UNDER[i] || '';
     var holes = document.querySelectorAll('.hero .hole');
     for (i = 0; i < holes.length; i++) {
       var g = make('div', 'gaze', holes[i]);
-      make('div', 'white', g);
-      gazes.push({ el: g, ball: make('div', 'ball', g), hole: holes[i], turn: holes[i].parentNode === again ? -1 : 1 });
+      var eye = drawEye(g, 81, 0, true);
+      eye.el = g; eye.hole = g; eye.turn = holes[i].parentNode === again ? -1 : 1;
+      gazes.push(eye);
     }
     whisper = make('div', 'whisper', document.body);
     whisper.setAttribute('aria-hidden', 'true');
@@ -220,11 +262,12 @@
       CROWD[sel].forEach(function (c) {
         var e = make('div', 'peep', home);
         e.setAttribute('aria-hidden', 'true');
-        e.style.left = 'min(' + c[0] + '%, calc(100% - ' + Math.round(c[2] * 0.7) + 'px))'; e.style.top = c[1] + '%';
-        e.style.width = 'clamp(' + Math.round(c[2] * 0.55) + 'px, ' + (c[2] / 12).toFixed(1) + 'vw, ' + c[2] + 'px)';
-        make('div', 'white', e);
+        e.style.left = 'min(' + c[0] + '%, calc(100% - var(--n) * var(--px)))'; e.style.top = c[1] + '%';
+        var n = Math.round(c[2] / 8) * 2 + 1; e.style.setProperty('--n', n);
+        var eye = drawEye(e, n, list.length % 3, false);
+        eye.el = e; eye.hole = e; eye.turn = 1; eye.small = true;
         list.push(e);
-        gazes.push({ el: e, ball: make('div', 'ball', e), hole: e, turn: 1, small: true });
+        gazes.push(eye);
       });
       crowds.push({ home: home, list: list, n: 0 });
     }
@@ -236,9 +279,9 @@
     look = Date.now(); closing.style.setProperty('--dark', '0');
     gazes.forEach(function (g) {
       var r = g.hole.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
-      var d = Math.max(1, Math.sqrt(dx * dx + dy * dy)), k = Math.min(1, d / 300) * r.width * g.turn;
-      g.ball.style.setProperty('--gx', (dx / d * k * 0.2).toFixed(1) + 'px');
-      g.ball.style.setProperty('--gy', (dy / d * k * 0.07).toFixed(1) + 'px');
+      var d = Math.max(1, Math.sqrt(dx * dx + dy * dy)), k = Math.min(1, d / 300) * g.unit * g.turn, cell = r.width / g.unit;
+      g.ball.style.setProperty('--gx', (Math.round(dx / d * k * 0.12) * cell).toFixed(2) + 'px');
+      g.ball.style.setProperty('--gy', (Math.round(dy / d * k * 0.04) * cell).toFixed(2) + 'px');
     });
   }
   function span(s) { var m = Math.floor(s / 60), r = s % 60; return (m ? m + (m === 1 ? ' minute' : ' minutes') + (r ? ' and ' : '') : '') + (r || !m ? r + (r === 1 ? ' second' : ' seconds') : ''); }
@@ -267,7 +310,7 @@
       g.el.style.setProperty('--near', (1 + Math.min(0.5, Math.max(0, still - 5) * 0.03)).toFixed(3));
       var r = g.hole.getBoundingClientRect(), mid = r.top + r.height / 2;
       g.el.classList.toggle('open', mid > 0 && mid < window.innerHeight);
-      g.ball.style.setProperty('--pupil', (15 + Math.min(12, still * 0.5)).toFixed(1) + '%');
+      g.dilate(Math.min(1, still / 24));
     });
     var at = where();
     if (at && still > stop.s) stop = { s: still, at: at };
