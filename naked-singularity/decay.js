@@ -9,7 +9,9 @@
 
   /* ---- text corruption ---- */
   var GLYPH = { o:'ꙮ', O:'Ꙩ', a:'α', e:'ε', i:'ι', t:'†', s:'ſ', n:'и', h:'ħ', y:'γ', u:'υ', r:'ɾ', l:'ł', d:'∂', c:'ͼ', k:'ϰ', m:'ɱ', g:'ƍ', w:'ω', p:'ρ', f:'ϝ', b:'ƅ', v:'ѵ' };
-  var VOID = ['▯','▯','▯','⛧','∴','⊙','𓂀','ꙮ'];
+  var VOID = ['▯','▯','▯','⛧','∴','⊙','𓂀','ꙮ','𒉡','𝋠'];
+  /* scripture and old words are left whole: Hebrew, Devanagari, Tibetan, cuneiform */
+  var KEEP = /[\u0590-\u05FF\u0900-\u097F\u0F00-\u0FFF]|\uD808[\uDC00-\uDFFF]/;
   var nodes = [];
   function collect() {
     var sel = document.querySelectorAll('[data-corrupt]');
@@ -18,7 +20,7 @@
       var walker = document.createTreeWalker(sel[i], NodeFilter.SHOW_TEXT, null);
       var n;
       while ((n = walker.nextNode())) {
-        if (!n.nodeValue.trim()) continue;
+        if (!n.nodeValue.trim() || KEEP.test(n.nodeValue)) continue;
         var tag = n.parentNode.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SUB') continue;
         nodes.push({ n: n, src: n.nodeValue, depth: depth, salt: (seed + nodes.length * 7919) >>> 0 });
@@ -29,7 +31,7 @@
     /* intensity rises with how far the reader has gone and how deep this text sits */
     var k = Math.max(0, p - 0.22) * rec.depth;
     if (k <= 0) { if (rec.n.nodeValue !== rec.src) rec.n.nodeValue = rec.src; return; }
-    var r = rng(rec.salt), out = '', s = rec.src, i, ch, x;
+    var r = rng(rec.salt), out = '', s = Array.from(rec.src), i, ch, x;
     var swap = Math.min(0.42, k * k * 0.9), voidp = Math.min(0.14, Math.max(0, k - 0.55) * 0.5), dup = Math.min(0.08, Math.max(0, k - 0.7) * 0.4);
     for (i = 0; i < s.length; i++) {
       ch = s[i]; x = r();
