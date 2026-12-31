@@ -38,10 +38,10 @@
   .credit { margin:0; padding:0 24px 14px; color:var(--dim); font-size:11px; line-height:1.6; }
   .addendum { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 24px; padding:18px 24px; border-top:1px solid var(--line); background:var(--panel); }
   .addendum .mono-label { color:var(--dim); }
-  .addendum a { color:var(--text); text-decoration:underline; text-decoration-color:var(--pink); text-underline-offset:4px; }
+  .addendum a { display:inline-block; padding:5px 0; margin:-5px 0; color:var(--text); text-decoration:underline; text-decoration-color:var(--pink); text-underline-offset:4px; }
   .addendum a:hover { color:var(--pink); }
   .status .live::before { content:""; display:inline-block; width:8px; height:8px; margin-right:8px; background:var(--pink); }
-  .status a { text-decoration:underline; }
+  .status a { display:inline-block; padding:5px 0; margin:-5px 0; text-decoration:underline; }
   .status a:hover { color:var(--lime); }
   .hazard { height:12px; background:repeating-linear-gradient(-45deg,var(--lime) 0 14px,var(--bg) 14px 28px); }
   .hazard.pink { background:repeating-linear-gradient(-45deg,var(--pink) 0 14px,var(--bg) 14px 28px); }
@@ -151,11 +151,11 @@
   /* addendum / end */
   .addendum { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 24px; padding:18px 24px; border-top:1px solid var(--line); background:var(--panel); }
   .addendum .mono-label { color:var(--dim); }
-  .addendum a { color:var(--text); text-decoration:underline; text-decoration-color:var(--pink); text-underline-offset:4px; }
+  .addendum a { display:inline-block; padding:5px 0; margin:-5px 0; color:var(--text); text-decoration:underline; text-decoration-color:var(--pink); text-underline-offset:4px; }
   .addendum a:hover { color:var(--pink); }
   .end { background:var(--pink); color:var(--bg); padding:28px 24px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px 32px; align-items:end; }
   .end .display { font-size:clamp(28px,5vw,64px); }
-  .end a { text-decoration:none; border-bottom:3px solid var(--bg); }
+  .end a { padding-top:6px; margin-top:-6px; text-decoration:none; border-bottom:3px solid var(--bg); }
   .end a:hover { color:var(--text); border-color:var(--text); }
 
   @media (prefers-reduced-motion:reduce) { .hole .ring::after, .hole .halo, .frozen, .hawk .disc, .hawk .q { animation:none; } .hawk .q { opacity:.6; transform:rotate(var(--a)) translateX(60%); } }
