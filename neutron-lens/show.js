@@ -53,7 +53,7 @@
       'You both shed energy as ripples in space, so you both sink closer',
       'Your gravity slows time. These 52 minutes are only ' + whole(52 * own) + ' on your surface',
       'One teaspoon of you weighs more than a billion tonnes',
-      'The rings are ordinary stars, whirling too fast to see',
+      'The rings are ordinary stars, each lap blurred together',
       'Your gravity bends light, so you can see stars that are below your horizon'];
     if (a.spin) lines.push('You rotate ' + whole(Math.abs(a.spin)) + ' times a second, ' + (a.spin > 0 ? 'the same way as' : 'against') + ' the orbit');
     if (b.spin) lines.push('The other star rotates ' + whole(Math.abs(b.spin)) + ' times a second');
@@ -208,7 +208,7 @@
   ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { scrub.addEventListener(n, function () { dragging = false; }); });
   scrub.addEventListener('input', function () { go(where().n, Number(scrub.value)); });
   el('live').addEventListener('click', function () { skip = null; look.yaw = look.pitch = 0; words = ''; tick(); });
-  el('sound').addEventListener('click', function () { var on = Wave.toggle(); this.setAttribute('aria-pressed', String(on)); this.textContent = on ? 'Sound off' : 'Sound on'; tick(); });
+  el('sound').addEventListener('click', function () { var on = Wave.toggle(); this.classList.toggle('on', on); this.textContent = on ? 'Sound off' : 'Sound on'; tick(); });
   var full = el('full'); if (!stage.requestFullscreen) full.hidden = true;
   full.addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen().catch(function () { /* not allowed here */ }); });
   document.addEventListener('fullscreenchange', function () { full.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });

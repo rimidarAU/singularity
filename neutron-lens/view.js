@@ -5,7 +5,7 @@
              which is exact for one star alone and an approximation for two. Light then bends as it would in glass of index psi^3/(1 - s).
              The eye's own speed round the orbit is added as a shift in the direction and colour of the background sky.
    COLLAPSE  one spinning hole (the tracer from The Fall), seen from the surface of a ball of matter in free fall. An illustration.
-   The picture turns with the other star. In real time the sky goes round too fast to see, so it is drawn as the rings it would blur into. */
+   The picture turns with the other star. In real time the sky is drawn as the rings it would blur into over whole laps, like a slow exposure. */
 (function (root) {
   'use strict';
   var TILT = 50 * Math.PI / 180, UP = 1.07;                                       // where on the star you stand: 50 degrees round from the point facing the other star
@@ -79,7 +79,7 @@ vec3 stars(vec3 e,float g,float px){
    float br=(k==0?3.4:k==1?1.8:.9)*(.25+m*m*1.6)*min(1.,pow((k==0?.055:.075)/(px*s*.85+1e-5),1.4));
    c+=tint(.45+1.1*h(i+91.))*br*exp(-r*r*2.2)*ease(.13,.03,px);}}
  return c;}
-/* the same sky, turning too fast to see: every star is a circle round the axis of the orbit */
+/* the same sky, each lap blurred together: every star is a circle round the axis of the orbit */
 vec3 rings(vec3 e,float px){
  float t=acos(clamp(e.z,-1.,1.)),sn=max(sin(t),.05);vec3 c=vec3(.10,.085,.075)*(.55+.9*ns(vec3(t*5.,seed,2.)))+vec3(.012,.016,.03);
  for(int k=0;k<3;k++){float s=k==0?34.:k==1?90.:210.,u=t*s,i=floor(u),v=h(vec3(i,float(k),seed)),wd=max(k==0?.07:.13,px*s*.8),x=(u-i-.3-.4*h(vec3(i,9.,seed)))/wd;

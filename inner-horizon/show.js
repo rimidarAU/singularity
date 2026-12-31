@@ -1,4 +1,4 @@
-/* Runs the hour: 55 minutes from the outer horizon to the inner one, then the five-minute break. The clock is UTC, so every viewer is at the same second.
+/* Runs the hour: 55 minutes from outside the outer horizon to the inner one, then the five-minute break. The clock is UTC, so every viewer is at the same second.
    Minutes 0 to 45 are in real time. After that, time is slowed without limit, as inner.js explains, down to the Planck time. Then come the guesses. */
 (function () {
   'use strict';
@@ -221,7 +221,7 @@
   ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { scrub.addEventListener(n, function () { dragging = false; }); });
   scrub.addEventListener('input', function () { go(where().n, Number(scrub.value)); });
   el('live').addEventListener('click', function () { skip = null; look.yaw = look.pitch = 0; words = ''; tick(); });
-  el('sound').addEventListener('click', function () { var on = Sound.toggle(); this.setAttribute('aria-pressed', String(on)); this.textContent = on ? 'Sound off' : 'Sound on'; tick(); });
+  el('sound').addEventListener('click', function () { var on = Sound.toggle(); this.classList.toggle('on', on); this.textContent = on ? 'Sound off' : 'Sound on'; tick(); });
   var full = el('full'); if (!stage.requestFullscreen) full.hidden = true;
   full.addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen().catch(function () { /* not allowed here */ }); });
   document.addEventListener('fullscreenchange', function () { full.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });

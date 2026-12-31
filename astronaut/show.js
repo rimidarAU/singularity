@@ -251,7 +251,7 @@
   scrub.addEventListener('input', function () { go(where().n, Number(scrub.value)); });
   el('live').addEventListener('click', function () { skip = null; look.x = look.y = 0; words = ''; tick(); });
   if (!window.Wave) el('sound').hidden = true;                                     // the sound file didn't load
-  el('sound').addEventListener('click', function () { var on = Wave.toggle(); this.setAttribute('aria-pressed', String(on)); this.textContent = on ? 'Sound off' : 'Sound on'; tick(); });
+  el('sound').addEventListener('click', function () { var on = Wave.toggle(); this.classList.toggle('on', on); this.textContent = on ? 'Sound off' : 'Sound on'; tick(); });
   var full = el('full'); if (!stage.requestFullscreen) full.hidden = true;
   full.addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen().catch(function () { /* not allowed here */ }); });
   document.addEventListener('fullscreenchange', function () { full.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });

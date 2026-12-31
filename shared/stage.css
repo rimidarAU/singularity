@@ -28,6 +28,7 @@ button { font: 700 16px/1 'Sofia Sans', sans-serif; color: inherit; background: 
 #facts dt { font-size: 15px; } #facts dd { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .time { position: relative; }
 #scrub { width: 100%; height: 44px; margin: 0; display: block; accent-color: var(--orange); cursor: pointer; }
+#scrub:focus-visible { outline-offset: -3px; }   /* inside its own box, clear of the clock underneath */
 .time i { position: absolute; top: 8px; height: 28px; pointer-events: none; }
 #mark { width: 2px; background: var(--cream); } #break { left: 91.667%; right: 0; border-left: 2px solid var(--yellow); }
 .ends { display: flex; justify-content: space-between; font-size: 15px; font-variant-numeric: tabular-nums; }
@@ -43,7 +44,7 @@ section { padding: clamp(64px, 8vw, 128px) var(--side); }
 .head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px 6vw; align-items: end; }
 .pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 18px; }
 [aria-pressed=true] { background: var(--ink); color: var(--yellow); border-color: var(--ink); }
-.top [aria-pressed=true] { background: var(--cream) !important; color: var(--ink); }
+.stage .top #sound.on { background: var(--cream); color: var(--ink); }
 #map { width: 100%; height: clamp(360px, 46vw, 640px); display: block; }
 .big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 5vw; margin: 40px 0 0; }
 .big div { display: flex; flex-direction: column-reverse; justify-content: flex-end; } .big dd { font-size: clamp(56px, 7vw, 112px); }
@@ -62,3 +63,5 @@ section { padding: clamp(64px, 8vw, 128px) var(--side); }
   .top button { padding: 0 14px; font-size: 15px; }
   .now { bottom: 14px; }
 }
+/* the narrowest phones: the title takes two lines, clear of the buttons */
+@media (max-width: 340px) { .stage .top > a { white-space: normal; line-height: 1.2; } }
