@@ -6,9 +6,9 @@ static float Shot(float t){if(t>900){DrawHole(A,1,(Hole){18,1.445f,.50f,-.20f,.5
   Sky(A,a*(1-dv),.5f+.004f*t,.1f,.6f-.05f*ap);DrawStar(A,a,(Star){.34f*ap*(1-ss(dive-2,in-1,t)),0,R,t+5,1.15f,.38f,.62f,1.30f,4.2f,0});}
  if(t>in-.6f&&t<tc+.6f){float a=ss(in-.6f,in+.7f,t)*(1-ss(tc+.34f,tc+.62f,t));float d=.05f+.010f*(t-in);for(int k=4;k<9;k++)d+=.92f*ss(C[k]-(k>4?.2f:-.6f),C[k]+(k>4?1.0f:2.6f),t);
   d+=.62f*ss(C[9],C[12],t)-.010f*(t-in>30?t-in-30:0);float fire=1-.94f*ss(C[11],C[11]+2.6f,t);fire*=1-.25f*ss(C[11]-1,C[11],t)*ns(t*7,1,1);
-  float core=powf(2,.55f-1.9f*(6.12f-d));core=core>.52f?.52f:core;float u=cl((t-tc)/.45f);core*=1-.995f*powf(u,1.8f);Shells(A,a,d,t,fire,core);}
- if(t>tc&&t<burst+2.2f){float a=ss(tc+.22f,tc+.5f,t)*(1-ss(burst+.2f,burst+1.4f,t));float s=t>sh?.012f+.26f*ss(sh,burst,t)+3.2f*powf(ss(burst-.35f,burst+.9f,t),1.6f):0;
-  Infall(A,a,t,(t-tc)*1.5f+.9f*ss(tc,tc+.6f,t),.0027f,s,.30f+.55f*ss(tc,tc+.5f,t)+.25f*ss(sh,burst,t));}
+  float core=powf(2,.55f-1.9f*(6.12f-d));core=core>.52f?.52f:core;float u=cl((t-tc)/.45f);core*=1-.985f*powf(u,1.8f);Shells(A,a,d,t,fire,core);}
+ if(t>tc&&t<burst+2.2f){float a=ss(tc+.22f,tc+.5f,t)*(1-ss(burst+.2f,burst+1.4f,t));float s=t>sh?.014f+.26f*ss(sh,burst,t)+3.2f*powf(ss(burst-.35f,burst+.9f,t),1.6f):0;
+  Infall(A,a,t,(t-tc)*1.5f+.9f*ss(tc,tc+.6f,t),.0078f,s,.30f+.55f*ss(tc,tc+.5f,t)+.25f*ss(sh,burst,t));}
  if(t>burst&&t<C[16]+.6f){float u=t-burst,a=ss(burst+.2f,burst+1.2f,t)*(1-ss(C[16]-1.4f,C[16]+.2f,t));Sky(A,a*ss(1,4,u)*.9f,1.4f+.004f*t,.1f,.6f);Nova(A,a,.34f+1.15f*(1-expf(-u/4.6f)),t,1.0f+2.6f*expf(-u/1.3f),.25f+.018f*u);
   float w=ss(burst+.1f,burst+.7f,t)*expf(-(u>.6f?u-.6f:0)*4.f)*3*(1-ss(.9f,1.6f,u));for(int i=0;i<3*W*H;i++)A[i]+=w;}
  if(t>C[16]-1.2f&&t<C[17]+.4f){float a=ss(C[16]-1.2f,C[16]+.4f,t)*(1-ss(C[17]-1.3f,C[17]+.2f,t));float p=1-ss(C[16]+1.5f,E[16]+.5f,t);p*=1-.3f*ss(C[16]+1,C[16]+2,t)*ns(t*5,3,1);Sky(A,a,2.3f+.004f*t,.05f,.6f);if(p>.004f)DrawStar(A,a*cl(p*6),(Star){.30f,0,.30f,t,.85f*p,1.25f,.34f,.085f,2.4f,0});}
