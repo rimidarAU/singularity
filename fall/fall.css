@@ -1,5 +1,8 @@
 /* Only for The Fall. shared/stage.css is used by all four simulations. */
 #noview { margin-bottom: 8px; } .blank { background: #000; }
+.stage .top #sound.on { background: var(--cream); color: var(--ink); }
+/* phones: "Back to live" goes on its own row, so the other buttons and the title stay put */
+@media (max-width: 480px) { .top { align-items: flex-start; } .top > a { white-space: nowrap; line-height: 44px; } #live { order: 1; } }
 /* very small phones, and phones held sideways: everything has to fit under the buttons */
 @media (max-width: 380px), (max-height: 500px) {
   .top { font-size: 15px; } .top button { padding: 0 11px; font-size: 14px; }
