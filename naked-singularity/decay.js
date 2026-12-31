@@ -243,7 +243,7 @@
   }
   function span(s) { var m = Math.floor(s / 60), r = s % 60; return (m ? m + (m === 1 ? ' minute' : ' minutes') + (r ? ' and ' : '') : '') + (r || !m ? r + (r === 1 ? ' second' : ' seconds') : ''); }
   function where() {
-    var mid = window.innerHeight / 2, names = { censorship: 'the horizon', exposure: 'the exposure', cauchy: 'the equations', diagram: 'the diagram', litany: 'the litany' };
+    var mid = window.innerHeight / 2, names = { censorship: 'the horizon', exposure: 'the exposure', cauchy: 'the equations', diagram: 'the diagram', witnesses: 'the witnesses', litany: 'the litany' };
     for (var id in names) { var r = document.getElementById(id).getBoundingClientRect(); if (r.top < mid && r.bottom > mid) return names[id]; }
     return '';
   }
