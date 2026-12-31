@@ -1,0 +1,28 @@
+0.9|Every star is trying to fall in on itself.
+0.25|This one weighs as much as twenty-five Suns. Gravity drags all of it towards the centre.
+0.9|Heat from the core pushes back. While the two are equal, the star holds.
+0.7|The heat comes from fusion. Deep inside, hydrogen is pressed together into helium. There is enough to last nearly seven million years.
+0.5|When it runs out, the core tightens, gets hotter, and starts on the helium.
+1.0|Then carbon.
+0.9|Neon.
+0.8|Oxygen.
+0.8|Silicon.
+0.8|Each lasts a shorter time than the one before. The silicon is gone in less than a day.
+0.4|It leaves iron, and iron is a dead end. Fusing it takes in energy instead of giving it out.
+1.3|So the fire stops. And nothing is holding the star up.
+0.3|The iron core is about as wide as the Earth.
+3.0|In less than a second, it falls in to about sixty kilometres.
+0.3|The middle goes rigid. Everything still falling slams into it, and a shock wave tears outward.
+1.6|Often, it blows the rest of the star into space. That is a supernova.
+2.2|Sometimes the blast fails, and the star just goes out.
+0.5|What matters now is how much is left in the middle. Below about two Suns, it holds. That is a neutron star.
+0.6|Above about three, nothing we know of can stop it.
+1.0|It keeps shrinking. Its light struggles out, redder and fainter, until none escapes at all.
+1.0|That edge is the event horizon. This is a black hole.
+0.9|The hole itself is dark. What shines is hot gas, circling before it falls in.
+0.5|Ten Suns of mass would make one only sixty kilometres wide.
+0.5|From far away, it pulls no harder than any star of the same mass.
+1.0|Our own Sun is too light to ever become one.
+0.4|Past the horizon, every path leads further in.
+0.9|At the centre, the equations give a point of infinite density. That probably means the equations are missing something.
+2.5|Nobody has seen it. Anyone who did could never tell us.

@@ -1,0 +1,11 @@
+film
+pictures
+full/
+draft/
+out/
+tts/
+__pycache__/
+*.wav
+*.mp4
+captions.vtt
+look.png
