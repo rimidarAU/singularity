@@ -65,12 +65,12 @@ html:not(.js) .title { pointer-events: none; bottom: 110px; }
 .cut li:nth-child(5)::before { background: #b4b1b9; } .cut li:nth-child(6)::before { background: #748cc7; } .cut li:nth-child(7)::before { background: #776f76; }
 .cut figcaption { margin-top: 14px; }
 
-/* collapse: 600px and 3px are 12,000 km and 60 km */
+/* collapse: 600px and 9px are 4,000 km and 60 km */
 .fall { background: var(--white); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 5vw; align-items: center; }
 .fall figure { margin: 0; --d: min(32vw, 600px); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 4vw; }
 .before { width: var(--d); height: var(--d); border-radius: 50%; background: #35363b; color: var(--white); display: grid; place-items: center; text-align: center; }
 .after { display: grid; justify-items: start; gap: 12px; }
-.after i { width: calc(var(--d) / 200); height: calc(var(--d) / 200); border-radius: 50%; background: var(--ink); margin: 16px; outline: 2px solid var(--orange); outline-offset: 14px; }
+.after i { width: calc(var(--d) * .015); height: calc(var(--d) * .015); border-radius: 50%; background: var(--ink); margin: 16px; outline: 2px solid var(--orange); outline-offset: 14px; }
 .fall b { display: block; white-space: nowrap; font-size: clamp(20px, 2vw, 28px); line-height: 1.15; }
 .fall figcaption { grid-column: 1 / -1; margin-top: 18px; }
 
