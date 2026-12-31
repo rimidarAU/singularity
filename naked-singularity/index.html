@@ -19,12 +19,12 @@
   * { box-sizing:border-box; }
   html, body { margin:0; background:var(--bg); }
   html { scroll-behavior:smooth; overflow-x:hidden; }
-  body { color:var(--text); font-family:'Space Mono',ui-monospace,Menlo,Consolas,monospace; font-size:14px; line-height:1.6; overflow-x:hidden; }
+  body { color:var(--text); font-family:'Space Mono',ui-monospace,Menlo,Consolas,'Noto Sans Egyptian Hieroglyphs','Noto Sans Cuneiform','Noto Sans Mayan Numerals',monospace; font-size:14px; line-height:1.6; overflow-x:hidden; }
   a { color:inherit; }
   a:focus-visible { outline:3px solid var(--cyan); outline-offset:3px; }
   .mono-label { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
-  .display { font-family:'Archivo','Arial Black',sans-serif; font-stretch:125%; font-weight:900; text-transform:uppercase; letter-spacing:-.04em; line-height:.88; }
-  .serif { font-family:'Times New Roman',Times,Georgia,serif; font-weight:400; text-transform:none; letter-spacing:0; }
+  .display { font-family:'Archivo','Arial Black','Noto Sans Egyptian Hieroglyphs','Noto Sans Cuneiform','Noto Sans Mayan Numerals',sans-serif; font-stretch:125%; font-weight:900; text-transform:uppercase; letter-spacing:-.04em; line-height:.88; }
+  .serif { font-family:'Times New Roman',Times,Georgia,'Noto Sans Egyptian Hieroglyphs','Noto Sans Cuneiform','Noto Sans Mayan Numerals',serif; font-weight:400; text-transform:none; letter-spacing:0; }
   .shell { max-width:1200px; margin:0 auto; border-left:1px solid var(--line); border-right:1px solid var(--line); background:var(--bg); }
   .status, footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 24px; padding:12px 24px; color:var(--dim); }
   .status { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(10,10,11,.92); backdrop-filter:blur(6px); z-index:10; }
@@ -121,7 +121,7 @@
 
   /* interlude: lection */
   .lection { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:24px; padding:18px 24px; border-bottom:1px solid var(--line); background:var(--panel); color:var(--dim); font-size:12px; }
-  .lection .heb { font-size:26px; color:var(--gold); letter-spacing:.1em; direction:rtl; font-family:'Times New Roman',serif; }
+  .lection .heb { font-size:26px; color:var(--gold); letter-spacing:.1em; direction:rtl; font-family:'Times New Roman','Noto Sans Egyptian Hieroglyphs','Noto Sans Cuneiform','Noto Sans Mayan Numerals',serif; }
   .lection .r { text-align:right; }
   .lection i { font-style:normal; color:var(--pink); }
 
@@ -154,7 +154,7 @@
   #diagram .head { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; padding:0; border-bottom:0; }
   #diagram .head > span { padding:16px 24px; border-bottom:1px solid var(--line); border-right:1px solid var(--line); }
   #diagram .head > span:nth-child(2) { border-bottom-color:var(--pink); transform:translateY(5px); background:var(--panel); }
-  #diagram .head > span:nth-child(3) { border-right:0; text-align:right; font-family:'Times New Roman',serif; text-transform:none; letter-spacing:0; font-style:italic; font-size:14px; }
+  #diagram .head > span:nth-child(3) { border-right:0; text-align:right; font-family:'Times New Roman','Noto Sans Egyptian Hieroglyphs','Noto Sans Cuneiform','Noto Sans Mayan Numerals',serif; text-transform:none; letter-spacing:0; font-style:italic; font-size:14px; }
   .diagram { padding:24px; background:var(--panel); position:relative; overflow:hidden;
     background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size:48px 48px, 41px 41px; }
   .diagram svg { width:100%; height:auto; display:block; }
@@ -164,7 +164,7 @@
   .legend i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:8px; }
   .legend span:nth-child(2) { transform:translateY(9px); }
   .legend span:nth-child(3) { text-transform:lowercase; letter-spacing:0; }
-  .legend span:nth-child(4) { grid-column:1 / -1; text-align:right; font-family:'Times New Roman',serif; text-transform:none; letter-spacing:0; font-size:15px; }
+  .legend span:nth-child(4) { grid-column:1 / -1; text-align:right; font-family:'Times New Roman','Noto Sans Egyptian Hieroglyphs','Noto Sans Cuneiform','Noto Sans Mayan Numerals',serif; text-transform:none; letter-spacing:0; font-size:15px; }
   .legend span:nth-child(5) { grid-column:1 / -1; color:var(--gold); font-size:11px; }
 
   /* older witnesses */
@@ -191,12 +191,12 @@
   .lit .circle { position:absolute; left:50%; top:50%; width:min(90vmin,760px); aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none; opacity:.55; animation:spin 90s linear infinite; }
   .lit .circle.in { width:min(62vmin,520px); animation-direction:reverse; animation-duration:70s; opacity:.4; }
   .lit .circle svg { width:100%; height:100%; display:block; }
-  .lit .lines { position:relative; z-index:2; font-family:'Archivo',sans-serif; font-stretch:112%; font-weight:800; text-transform:uppercase; letter-spacing:-.01em; line-height:1.15; font-size:clamp(18px,3vw,34px); }
+  .lit .lines { position:relative; z-index:2; font-family:'Archivo','Noto Sans Egyptian Hieroglyphs','Noto Sans Cuneiform','Noto Sans Mayan Numerals',sans-serif; font-stretch:112%; font-weight:800; text-transform:uppercase; letter-spacing:-.01em; line-height:1.15; font-size:clamp(18px,3vw,34px); }
   .lit .lines div { margin:2px 0; }
   .lit .lines div:nth-child(n+5) { color:var(--pink); }
-  .lit .lines div:nth-child(n+7) { font-family:'Times New Roman',serif; font-weight:400; text-transform:none; font-style:italic; letter-spacing:.02em; }
-  .lit .lines div:nth-child(n+9) { color:var(--gold); letter-spacing:.25em; font-family:'Space Mono',monospace; font-weight:700; font-size:.7em; }
-  .lit .lines div:nth-child(n+11) { color:var(--text); font-size:1.3em; font-family:'Archivo',sans-serif; font-weight:900; letter-spacing:-.03em; }
+  .lit .lines div:nth-child(n+7) { font-family:'Times New Roman','Noto Sans Egyptian Hieroglyphs','Noto Sans Cuneiform','Noto Sans Mayan Numerals',serif; font-weight:400; text-transform:none; font-style:italic; letter-spacing:.02em; }
+  .lit .lines div:nth-child(n+9) { color:var(--gold); letter-spacing:.25em; font-family:'Space Mono','Noto Sans Egyptian Hieroglyphs','Noto Sans Cuneiform','Noto Sans Mayan Numerals',monospace; font-weight:700; font-size:.7em; }
+  .lit .lines div:nth-child(n+11) { color:var(--text); font-size:1.3em; font-family:'Archivo','Noto Sans Egyptian Hieroglyphs','Noto Sans Cuneiform','Noto Sans Mayan Numerals',sans-serif; font-weight:900; letter-spacing:-.03em; }
   .lit .lines .eyes { font-size:1.6em; letter-spacing:.3em; color:var(--pink); animation:blink 2.2s steps(2) infinite; }
   .lit .lines .lat { opacity:.7; }
 
@@ -204,8 +204,8 @@
   .end { background:var(--text); color:var(--bg); padding:28px 24px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px 32px; align-items:end; position:relative; margin-right:-36px; transform:rotate(.9deg); transform-origin:left bottom; }
   .end .display { font-size:clamp(28px,5.6vw,72px); }
   .end .display .ghost { display:block; color:rgba(10,10,11,.3); margin-top:-.5em; margin-left:.4em; font-stretch:62%; }
-  .end .display .ser { font-family:'Times New Roman',serif; font-weight:400; text-transform:lowercase; letter-spacing:0; font-style:italic; }
-  .end .display .sym { color:var(--pink); font-family:'Times New Roman',serif; font-weight:400; }
+  .end .display .ser { font-family:'Times New Roman','Noto Sans Egyptian Hieroglyphs','Noto Sans Cuneiform','Noto Sans Mayan Numerals',serif; font-weight:400; text-transform:lowercase; letter-spacing:0; font-style:italic; }
+  .end .display .sym { color:var(--pink); font-family:'Times New Roman','Noto Sans Egyptian Hieroglyphs','Noto Sans Cuneiform','Noto Sans Mayan Numerals',serif; font-weight:400; }
   .end a { text-decoration:none; border-bottom:3px solid var(--bg); }
   .end a:hover { color:var(--pink); border-color:var(--pink); }
   .end .loop { position:absolute; right:52px; top:-14px; background:var(--bg); color:var(--pink); padding:4px 10px; font-size:11px; transform:rotate(-3deg); }
@@ -213,7 +213,7 @@
   footer.eof div { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
   footer.eof div:nth-child(2) { opacity:.8; margin-left:14px; }
   footer.eof div:nth-child(3) { opacity:.65; margin-left:-9px; letter-spacing:.3em; }
-  footer.eof div:nth-child(4) { opacity:.5; font-family:'Times New Roman',serif; text-transform:none; letter-spacing:0; }
+  footer.eof div:nth-child(4) { opacity:.5; font-family:'Times New Roman','Noto Sans Egyptian Hieroglyphs','Noto Sans Cuneiform','Noto Sans Mayan Numerals',serif; text-transform:none; letter-spacing:0; }
   footer.eof div:nth-child(5) { opacity:.4; color:var(--gold); }
   footer.eof div:nth-child(6) { opacity:.3; }
   footer.eof div:nth-child(7) { opacity:.2; }
@@ -460,7 +460,7 @@
         <line x1="60" y1="330" x2="960" y2="330" stroke="#EDEDE6" stroke-width="1.5"/>
         <polygon points="60,330 72,324 72,336" fill="#EDEDE6"/>
         <polygon points="960,330 948,324 948,336" fill="#EDEDE6" opacity=".3"/>
-        <g font-family="Space Mono, monospace" font-size="13" font-weight="700" letter-spacing="1.5">
+        <g font-family="Space Mono, Noto Sans Egyptian Hieroglyphs, monospace" font-size="13" font-weight="700" letter-spacing="1.5">
           <text x="84" y="88" fill="#C8FF2E">SURFACE OF THE STAR</text>
           <text x="128" y="318" fill="#C8FF2E" opacity=".45" transform="rotate(180 220 314)">SURFACE OF THE STAR</text>
           <text x="300" y="118" fill="#FF3B3B" opacity=".75">HORIZON (DOES NOT FORM) →</text>
@@ -472,9 +472,9 @@
           <text x="904" y="30" fill="#D9B45B" font-size="14" opacity=".8">𓂀</text>
           <text x="905" y="352" fill="#EDEDE6">TIME</text>
           <text x="60" y="352" fill="#D9B45B" opacity=".7">AEON</text>
-          <text x="400" y="352" fill="#EDEDE6" font-family="Times New Roman, serif" font-weight="400" letter-spacing="0" font-style="italic" font-size="14">(which direction)</text>
-          <text x="470" y="100" fill="#D9B45B" font-family="Times New Roman, serif" font-weight="400" letter-spacing="2" font-size="12" opacity=".8">ΑΩ · ☉ · ♄ · ⛧ · ☿</text>
-          <text x="470" y="275" fill="#D9B45B" font-family="Times New Roman, serif" font-weight="400" letter-spacing="0" font-style="italic" font-size="11" opacity=".75">that is not dead which can eternal lie</text>
+          <text x="400" y="352" fill="#EDEDE6" font-family="Times New Roman, Noto Sans Egyptian Hieroglyphs, serif" font-weight="400" letter-spacing="0" font-style="italic" font-size="14">(which direction)</text>
+          <text x="470" y="100" fill="#D9B45B" font-family="Times New Roman, Noto Sans Egyptian Hieroglyphs, serif" font-weight="400" letter-spacing="2" font-size="12" opacity=".8">ΑΩ · ☉ · ♄ · ⛧ · ☿</text>
+          <text x="470" y="275" fill="#D9B45B" font-family="Times New Roman, Noto Sans Egyptian Hieroglyphs, serif" font-weight="400" letter-spacing="0" font-style="italic" font-size="11" opacity=".75">that is not dead which can eternal lie</text>
         </g>
       </svg>
       <svg class="echo" viewBox="0 0 1000 360" aria-hidden="true">
@@ -487,7 +487,7 @@
           <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="78" stroke-dasharray="1 3"/><circle cx="100" cy="100" r="40"/>
           <polygon points="100,4 196,100 100,196 4,100"/><polygon points="100,22 178,100 100,178 22,100" stroke-dasharray="2 2"/>
         </g>
-        <g fill="#D9B45B" font-family="Times New Roman, serif" font-size="9" text-anchor="middle">
+        <g fill="#D9B45B" font-family="Times New Roman, Noto Sans Egyptian Hieroglyphs, serif" font-size="9" text-anchor="middle">
           <text x="100" y="16">ꙮ</text><text x="184" y="104">𓂀</text><text x="100" y="192">ΑΩ</text><text x="16" y="104">⛧</text>
           <text x="160" y="44">☉</text><text x="40" y="44">☽</text><text x="160" y="164">♄</text><text x="40" y="164">☿</text>
         </g>
@@ -513,7 +513,7 @@
             <polygon points="200,16 41,292 359,108 200,384 41,108 359,292" opacity=".7"/>
             <ellipse cx="200" cy="186" rx="8" ry="14" transform="rotate(0 200 200)"/><ellipse cx="200" cy="186" rx="8" ry="14" transform="rotate(72 200 200)"/><ellipse cx="200" cy="186" rx="8" ry="14" transform="rotate(144 200 200)"/><ellipse cx="200" cy="186" rx="8" ry="14" transform="rotate(216 200 200)"/><ellipse cx="200" cy="186" rx="8" ry="14" transform="rotate(288 200 200)"/>
           </g>
-          <g fill="#D9B45B" font-family="Times New Roman, serif" font-size="13" text-anchor="middle" opacity=".9">
+          <g fill="#D9B45B" font-family="Times New Roman, Noto Sans Egyptian Hieroglyphs, serif" font-size="13" text-anchor="middle" opacity=".9">
             <text x="200" y="40">אין סוף</text><text x="340" y="120">ΑΩ</text><text x="360" y="210">☉</text><text x="340" y="300" class="cun">𒀭</text>
             <text x="200" y="372">𓂀</text><text x="60" y="300">♄</text><text x="40" y="210">☽</text><text x="60" y="120">ꙮ</text>
             <text x="281" y="68" class="dev">तमस्</text><text x="281" y="344" class="may">𝋠</text><text x="119" y="344" class="tib">འོད་གསལ</text><svg x="110" y="54" width="18" height="18" viewBox="0 0 300 300"><path d="m179.7 282-7.3-70.6c-1-9.9-5.3-12.5-25-23.5-8.6 7.2-18.4 13.2-22.2 16.5-8.3 7-9.2 7.6-10.4 34.3-1 19.6-2.8 44.3-8.4 44.6-1.2 0-1.6-2.4-1.3-9.6l1-24.7c1.3-29.3-.8-38.7 14.3-52.7 9.5-8.8 19.2-17 19.3-29.4l.3-32.2-25.5 22.2c-6 5.3-13.3 11.2-17.8 10.2-3.9-.8-4.9-6-3-7.8l46.5-43.8c0-13.3.2-26.4 0-37l-34-1.6c-13-.5-28.9-6.4-23-10.1 2.5-1.6 14.6-2 21.9-1.8l35.3 1.2c.1-10.5.2-20.9 2.8-23.4 1.1-1 5 .2 7.3 2.8 2 2.4 1.9 15 2 21.3l36.1 1.6c12.3.6 18.7 2.2 22 4.4 3.7 3.3 3 6.2-.5 7.1-4.3 1-13 .7-25.7 0l-31.7-1.6-.2 32.5 18.2 20.6A232 232 0 0 1 188 152c.9 4.5-6.7 3.2-9 2.2-8.2-4-18.3-12.5-27-19.7 0 15.4.2 27.6-.8 41.4l14 9.5c14.9 10.2 16.8 11.3 17.5 17.9 2.6 25.2 5.4 48.3 4.2 66.7-.2 3.8-1.6 15.1-5.8 15-1.2 0-1.3-1.3-1.4-3zm-6.3-249.2a965.3 965.3 0 0 1-75.7-9.7c-3.7-.8-3.3-8.4 0-8 39 3.8 68.8 5.4 108.4 7.9 10.1.6 17.2 6.4 7.1 10.2-5 2-26.5.9-39.8-.4z"/></svg>
@@ -524,7 +524,7 @@
       <div class="circle in" aria-hidden="true">
         <svg viewBox="0 0 400 400">
           <g fill="none" stroke="#FF2D95" stroke-width=".8"><circle cx="200" cy="200" r="190"/><polygon points="200,10 390,200 200,390 10,200"/><polygon points="200,60 340,200 200,340 60,200" stroke-dasharray="2 4"/></g>
-          <g fill="#FF2D95" font-family="Times New Roman, serif" font-size="11" text-anchor="middle"><text x="200" y="30">🜂</text><text x="376" y="204">🜄</text><text x="200" y="384">🜁</text><text x="26" y="204">🜃</text></g>
+          <g fill="#FF2D95" font-family="Times New Roman, Noto Sans Egyptian Hieroglyphs, serif" font-size="11" text-anchor="middle"><text x="200" y="30">🜂</text><text x="376" y="204">🜄</text><text x="200" y="384">🜁</text><text x="26" y="204">🜃</text></g>
         </svg>
       </div>
       <div class="lines">
