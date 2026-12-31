@@ -26,9 +26,15 @@
   function mmss(s) { s = Math.max(0, Math.floor(s)); return two(Math.floor(s / 60)) + ':' + two(s % 60); }
   function whole(n) { return Math.round(n).toLocaleString('en-AU'); }
   function km(v) { return v >= 1e6 ? whole(v / 1e6) + ' million km' : v >= 1e4 ? whole(Math.round(v / 1e3) * 1e3) + ' km' : whole(v) + ' km'; }
-  function pull(f, r) {                             // difference in pull between the head and feet of someone 2 m tall, in g
-    var z = f.a * f.a * f.c * f.c, S = r * r + z, q = f.q * f.q, L = f.mass * F.KM * 1000;
-    return Math.abs((2 * r * (r * r - 3 * z) - 2 * q * (r * r - z)) / (S * S * S) - q / (S * S)) * 2 * 8.98755e16 / (L * L) / 9.80665;
+  /* The strongest stretch, as the difference in pull between the head and feet of someone 2 m tall, in g. They are lined up with it.
+     Pulls in curved space (the Weyl part, wr + i wi) and from the electric field (k), seen by a faller who moves sideways past the spinning hole:
+     v is that sideways motion, squared. With no spin and no charge this is the familiar 2/r^3. */
+  function pull(f, r) {
+    var y = f.a * f.c, S = r * r + y * y, q = f.q * f.q, S3 = S * S * S, L = f.mass * F.KM * 1000;
+    var wr = r * (r * r - 3 * y * y) / S3 - q * (r * r - y * y) / S3, wi = y * (3 * r * r - y * y) / S3 - q * 2 * r * y / S3;
+    var k = q / (S * S), v = f.a * f.a * (1 - f.c * f.c) / S;
+    var A = wr * (2 + 3 * v) - k * (1 + v), D = -wr * (1 + 3 * v) - k * v, B = 3 * wi * Math.sqrt(v * (1 + v));
+    return Math.max((A + D) / 2 + Math.sqrt((A - D) * (A - D) / 4 + B * B), -wr) * 2 * 8.98755e16 / (L * L) / 9.80665;
   }
   function pullWords(g) { return g < 1e-6 ? 'Under a millionth of 1 g' : g < 0.001 ? whole(g * 1e6) + (g < 1.5e-6 ? ' millionth' : ' millionths') + ' of 1 g' : g < 1 ? g.toFixed(3) + ' g' : whole(g) + ' g'; }
   function say(f, r, sec) {
@@ -164,7 +170,7 @@
   ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { scrub.addEventListener(n, function () { dragging = false; }); });
   scrub.addEventListener('input', function () { go(where().n, Number(scrub.value)); });
   el('live').addEventListener('click', function () { skip = null; look.yaw = look.pitch = 0; words = ''; tick(); });
-  el('sound').addEventListener('click', function () { var on = window.Sound.toggle(); this.setAttribute('aria-pressed', String(on)); this.textContent = on ? 'Sound off' : 'Sound on'; tick(); });
+  el('sound').addEventListener('click', function () { var on = window.Sound.toggle(); this.classList.toggle('on', on); this.textContent = on ? 'Sound off' : 'Sound on'; tick(); });
   var full = el('full'); if (!stage.requestFullscreen) full.hidden = true;
   full.addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen().catch(function () { /* not allowed here */ }); });
   document.addEventListener('fullscreenchange', function () { full.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });
