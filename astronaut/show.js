@@ -73,7 +73,7 @@
     if (left < 20) return 'Watch closely. The end is faster than a blink';
     if (left < 60) return 'Less than a minute until they touch';
     if (sec < 25) return 'You are the astronaut. Those rings are two neutron stars';
-    var lines = ['They circle ' + m.e.turns.toFixed(1) + ' times a second, too fast to see, so each star is a ring',
+    var lines = ['They circle ' + m.e.turns.toFixed(1) + ' times a second. Your visor blurs each lap together, so each star is a ring',
       'You are falling towards them. You were let go almost at rest',
       'Gravity pulls you as hard as ' + tonnes(A.MASS * f.M * C * C * 1000 / (r * r)) + ' would weigh on Earth. Falling, you feel none of it',
       'This light left the stars ' + (r / C).toFixed(1) + ' seconds ago',

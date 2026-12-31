@@ -1,6 +1,6 @@
 /* What the astronaut sees, first person, through a visor that magnifies the view. The magnification falls away as the hole gets close.
    Light is traced backwards from the eye, pixel by pixel. Three pictures share one shader, with the edge of the visor drawn in front:
-   BLUR   most of the hour. The stars circle too fast to see, so each is spread along its orbit, exactly as a slow exposure would record it.
+   BLUR   most of the hour. Each star is spread along its orbit, exactly as a slow exposure lasting whole laps would record it.
           The bending of starlight behind them is averaged round the orbit in the same way.
    PAIR   the slow replay. Space is treated as standing still, bent by both stars at once (as in The Neutron Lens): exact for one star, an approximation for two.
    HOLE   one spinning hole, traced in the same Kerr-Newman space the astronaut falls through, with the astronaut's own motion included. */
@@ -57,7 +57,7 @@ vec3 skin(vec3 u,int s,float t0,float mu,float fp){
  if(crack>0.){float n=abs(ns(r*4.+o+1.5*w)-.5);c+=crack*vec3(3.,1.6,.7)*ease(.03+fp,.0,n);}
  return c*pow(vec3(max(mu,.015)),s==0?vec3(.34,.5,.62):vec3(.62,.48,.34));}
 
-/* ---------- too fast to see: each star spread along its orbit. P: km on the picture. Each of 96 straight pieces is done exactly, so there are no bands */
+/* ---------- the long exposure: each star spread along its orbit. P: km on the picture. Each of 96 straight pieces is done exactly, so there are no bands */
 vec3 blurred(vec2 P,vec3 fwd,vec3 upp,vec3 rgt,out vec2 push){
  vec3 c=vec3(0.);push=vec2(0.);vec2 u=vec2(rgt.x,upp.x),v=vec2(rgt.y,upp.y);float r1=gap*S.y/(S.x+S.y),r2=gap*S.x/(S.x+S.y),e=1.5*zoom*D/min(R.x,R.y*1.25);
  for(int s=0;s<2;s++){float r=s==0?-r1:r2,z=(s==0?S.z:S.w)+e,m=s==0?S.x:S.y,sum=0.;vec2 a0=r*u;
