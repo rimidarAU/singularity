@@ -60,9 +60,9 @@ html:not(.js) .title { pointer-events: none; bottom: 110px; }
 .cut img { clip-path: circle(49.4%); width: 100%; }
 .cut ul { list-style: none; margin: 0; padding: 0; align-self: center; font-weight: 700; display: grid; gap: 7px; }
 .cut li { display: flex; align-items: center; gap: 10px; }
-.cut li::before { content: ""; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--ink); background: #a3461e; }
-.cut li:nth-child(2)::before { background: #c88628; } .cut li:nth-child(3)::before { background: #c2ac45; } .cut li:nth-child(4)::before { background: #a2b44e; }
-.cut li:nth-child(5)::before { background: #34a5b0; } .cut li:nth-child(6)::before { background: #6b70bd; } .cut li:nth-child(7)::before { background: #9b9ca3; }
+.cut li::before { content: ""; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--ink); background: #b54021; }
+.cut li:nth-child(2)::before { background: #be6d23; } .cut li:nth-child(3)::before { background: #b58c30; } .cut li:nth-child(4)::before { background: #bb9779; }
+.cut li:nth-child(5)::before { background: #b4b1b9; } .cut li:nth-child(6)::before { background: #748cc7; } .cut li:nth-child(7)::before { background: #776f76; }
 .cut figcaption { margin-top: 14px; }
 
 /* collapse: 600px and 3px are 12,000 km and 60 km */
@@ -89,7 +89,8 @@ html:not(.js) .title { pointer-events: none; bottom: 110px; }
 .answer { min-height: 250px; align-self: center; }
 #suns { font-size: 34px; } #end { font-size: clamp(52px, 5.4vw, 84px); color: var(--yellow); margin: 6px 0 14px; }
 .ball { aspect-ratio: 1; display: grid; place-items: center; }
-.ball img { clip-path: circle(49.4%); width: 100%; transition: transform .25s; }
+.ball img { grid-area: 1 / 1; clip-path: circle(49.4%); width: 100%; transition: transform .25s, opacity .25s; }
+.ball #light { opacity: 0; } /* the script sets this from the slider */
 
 /* myths, details */
 .know { background: var(--orange); color: var(--ink); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 5vw; }
