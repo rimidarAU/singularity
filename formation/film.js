@@ -24,7 +24,7 @@
     });
   });
 
-  var mass = el('mass'), ball = el('ball');
+  var mass = el('mass'), balls = document.querySelectorAll('.ball img'), light = el('light');
   function show() {
     var m = Number(mass.value), r;
     if (m < 8) r = ['White dwarf', 'No. The star is too light for its core to collapse. It sheds its outer layers and leaves a small, hot ember.'];
@@ -34,7 +34,9 @@
     el('suns').textContent = m + (m === 1 ? ' Sun' : ' Suns');
     el('end').textContent = r[0];
     el('why').textContent = r[1];
-    ball.style.transform = 'scale(' + (0.12 + 0.88 * Math.pow(m / 50, 0.6)).toFixed(3) + ')';
+    var size = 'scale(' + (0.12 + 0.88 * Math.pow(m / 50, 0.6)).toFixed(3) + ')';
+    balls.forEach(function (b) { b.style.transform = size; });
+    light.style.opacity = Math.max(0, 1 - (m - 1) / 5).toFixed(2); // light stars are yellow-white, heavy ones blue-white
   }
   mass.addEventListener('input', show);
   show();
